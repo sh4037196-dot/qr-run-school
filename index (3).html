@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#0f3460"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>QR RUN School</title>
+<link id="manifestLink" rel="manifest"/>
+<link id="appleIcon" rel="apple-touch-icon"/>
+<link rel="icon" id="favicon"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b1220;--bg2:#101a30;--card:#152238;--card2:#1b2b47;--line:#24365a;--pri:#00a8ff;--pri2:#00e0b8;--gold:#f5b301;--ok:#22c55e;--bad:#ef4444;--txt:#eaf2ff;--mut:#8ea3c4}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI','Khmer OS','Battambang',Tahoma,sans-serif;line-height:1.55;overflow-x:hidden}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.hidden{display:none!important}
+.lt{--card:#ffffff;--card2:#f1f5fb;--line:#dbe4f0;--txt:#16283f;--mut:#5c6f8d;background:#eef2f8;border-radius:18px;padding:16px;color:var(--txt)}
+.lt .phead{background:linear-gradient(135deg,#e8f4ff,#f6fbf9);border-color:var(--line)}
+.lt .phead h2{color:#0072ff}
+header{position:sticky;top:0;z-index:60;background:linear-gradient(135deg,#0f3460,#0b1220);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 16px;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand .lg{width:44px;height:44px;flex-shrink:0}
+.brand h1{font-size:18px;color:#fff;letter-spacing:1px;line-height:1.1}
+.brand h1 b{color:var(--pri)}
+.brand small{display:block;font-size:10px;color:var(--pri2);letter-spacing:3px}
+.langsw{display:flex;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px;gap:2px}
+.langsw button{padding:5px 10px;border-radius:16px;font-size:11px;font-weight:700;color:var(--mut)}
+.langsw button.on{background:var(--pri);color:#fff}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pri)}
+.shell{display:flex;min-height:calc(100vh - 61px)}
+aside{display:none}
+main{flex:1;min-width:0;padding:16px;max-width:1280px;margin:0 auto;width:100%;padding-bottom:90px}
+.page{display:none;animation:fade .35s}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:70;background:rgba(16,26,48,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow-x:auto}
+.bnav button{flex:1;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--mut);font-size:9.5px;border-radius:10px}
+.bnav button.on{color:var(--pri)}
+@media(min-width:960px){
+ .bnav{display:none}
+ aside{display:flex;flex-direction:column;gap:4px;width:248px;padding:20px 12px;position:sticky;top:61px;height:calc(100vh - 61px);border-right:1px solid var(--line);background:var(--bg2)}
+ .side-logo{display:flex;align-items:center;gap:10px;padding:6px 12px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+ .side-logo .lg{width:40px;height:40px}
+ .side-logo b{font-size:15px;color:#fff}.side-logo span{display:block;font-size:9px;color:var(--pri2);letter-spacing:3px}
+ aside button.nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:var(--mut);font-size:14px;font-weight:600;text-align:left;margin-bottom:2px}
+ aside button.nav:hover{background:var(--card);color:var(--txt)}
+ aside button.nav.on{background:linear-gradient(90deg,rgba(0,168,255,.18),transparent);color:var(--pri);border-left:3px solid var(--pri)}
+ .side-foot{margin-top:auto;font-size:10px;color:var(--mut);padding:12px;border-top:1px solid var(--line)}
+ main{padding:28px 32px 48px}
+ .shell{max-width:1560px;margin:0 auto}
+}
+@media(max-width:959px){.side-logo,.side-foot{display:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.grid{display:grid;gap:16px}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}}
+.phead{text-align:center;padding:24px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(0,168,255,.15),rgba(0,224,184,.08));border:1px solid var(--line);margin-bottom:20px}
+.phead .lg{width:72px;height:72px;margin:0 auto 8px;display:block}
+.phead h2{color:var(--pri);font-size:22px}
+.phead p{color:var(--mut);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--pri),#0072ff);color:#fff;font-weight:700;padding:13px 22px;border-radius:14px;font-size:15px;transition:.2s;border:1px solid rgba(255,255,255,.15)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,168,255,.35)}
+.btn.ghost{background:var(--card2);color:var(--pri);border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(135deg,#f5b301,#ff8c00);color:#241a00}
+.btn.green{background:linear-gradient(135deg,#22c55e,#059669)}
+.btn.sm{padding:9px 14px;font-size:13px;border-radius:10px}
+.btn.big{padding:16px 28px;font-size:17px;border-radius:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mut{color:var(--mut)} .sm{font-size:12px} .ctr{text-align:center}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 16px;border-radius:20px;background:radial-gradient(circle at 50% 0%,rgba(0,168,255,.22),transparent 60%),var(--card);border:1px solid var(--line);margin-bottom:20px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.hero .lg{width:120px;height:120px;animation:float 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h2{font-size:26px;margin-top:6px}
+.hero .tag{color:var(--pri2);letter-spacing:4px;font-size:12px;font-weight:700}
+.stats{display:flex;justify-content:space-around;padding:14px;background:var(--card2);border-radius:14px;margin-top:16px;width:100%}
+.stat b{font-size:22px;color:var(--pri);display:block}
+.stat span{font-size:11px;color:var(--mut)}
+.feat{display:flex;gap:14px;align-items:center;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.2s;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.feat:hover{transform:translateY(-3px);border-color:var(--pri)}
+.feat .fi{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.feat h4{font-size:15px} .feat p{font-size:12px;color:var(--mut)}
+.hud{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.hud .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:12px;display:flex;gap:8px;align-items:center}
+.hud .chip b{color:var(--gold)}
+.xpbar{flex:1;min-width:140px;height:10px;background:var(--card2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:.4s}
+.chapter{margin-bottom:24px}
+.chapter h3{font-size:14px;color:var(--pri2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.chapter h3 .cp{margin-left:auto;font-size:11px;color:var(--mut)}
+.nodes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(min-width:700px){.nodes{grid-template-columns:repeat(10,1fr)}}
+.node{position:relative;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:15px;border:3px solid var(--line);background:var(--card2);color:var(--mut);transition:.2s}
+.node .ic{width:16px;height:16px}
+.node.done{background:linear-gradient(135deg,#059669,#22c55e);border-color:#34d399;color:#fff;box-shadow:0 0 12px rgba(34,197,94,.35)}
+.node.cur{background:linear-gradient(135deg,#f59e0b,#f97316);border-color:#fbbf24;color:#fff;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.5)}50%{box-shadow:0 0 0 10px rgba(245,158,11,0)}}
+.node.lock{opacity:.5}
+.node .st{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);display:flex;gap:1px}
+.node .st i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 4px var(--gold)}
+.node .st i.off{background:#3a4a66;box-shadow:none}
+.ovl{position:fixed;inset:0;background:rgba(4,8,18,.85);backdrop-filter:blur(4px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .25s}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:20px;width:100%;max-width:640px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.mhead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mhead h3{flex:1;font-size:16px;color:var(--pri)}
+.mbody{padding:18px;overflow-y:auto}
+.codebox{background:#0a0f1c;border:1px solid #24365a;border-left:4px solid var(--pri2);border-radius:10px;padding:14px;font-family:Consolas,'Courier New',monospace;font-size:14px;color:#9fe8ff;white-space:pre-wrap;margin:12px 0}
+.opts{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.opt{background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;color:var(--txt);font-size:14px;font-family:Consolas,monospace;white-space:pre-wrap;transition:.15s}
+.opt:hover{border-color:var(--pri)}
+.opt.sel{border-color:var(--pri);background:rgba(0,168,255,.12)}
+.opt.bad{border-color:var(--bad);background:rgba(239,68,68,.12)}
+.paper{display:flex;gap:14px;align-items:center;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;transition:.2s}
+.paper:hover{border-color:var(--pri)}
+.pcode{font-family:Consolas,monospace;background:var(--card2);border:1px solid var(--line);color:#0072ff;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.paper .info{flex:1;min-width:0}
+.paper h4{font-size:15px}
+.paper .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mut);margin-top:4px}
+.runner{display:flex;gap:16px;align-items:flex-start}
+.rmain{flex:1;min-width:0}
+.rside{width:210px;flex-shrink:0;display:none}
+@media(min-width:960px){.rside{display:block}}
+.topbar2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+.timer{display:flex;align-items:center;gap:6px;font-family:Consolas,monospace;font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:#16a34a}
+.timer.low{color:var(--bad);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.5}}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.qcard h3{font-size:17px;margin-bottom:6px}
+.pal{display:flex;flex-wrap:wrap;gap:6px}
+.pal button{width:34px;height:34px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--mut);font-size:12px;font-weight:700}
+.pal button.ans{background:var(--ok);border-color:var(--ok);color:#fff}
+.pal button.cur{border-color:var(--pri);color:var(--pri);box-shadow:0 0 0 2px rgba(0,168,255,.3)}
+.pal button.mk{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--mut);margin-top:10px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px}
+.rescore{width:150px;height:150px;border-radius:50%;border:6px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:10px auto}
+.rescore b{font-size:42px}
+.rescore span{font-size:12px;color:var(--mut)}
+.rev{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;font-size:13px}
+.rev .ok{color:#16a34a} .rev .no{color:var(--bad)}
+.ttabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ttabs button{padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--mut);font-weight:700;font-size:13px}
+.ttabs button.on{background:#0072ff;border-color:#0072ff;color:#fff}
+.tblock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.tblock h4{color:#0072ff;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.tblock ul{margin-left:18px}
+.tblock li{margin-bottom:6px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:800;color:var(--mut)}
+.chips button.on{background:#0072ff;color:#fff;border-color:#0072ff}
+table.plan{width:100%;border-collapse:collapse;font-size:13px}
+table.plan th,table.plan td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+table.plan th{background:var(--card2);color:#0072ff}
+.install-card{max-width:640px;margin:0 auto;text-align:center;padding:32px 22px}
+.install-card .lg{width:120px;height:120px;display:inline-block;filter:drop-shadow(0 10px 24px rgba(0,168,255,.35))}
+.steps{ text-align:left;margin:18px 0;display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step b{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--pri),#0072ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.step span{font-size:13.5px}
+.litem{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;transition:.2s;margin-bottom:10px}
+.litem:hover{transform:translateX(4px);border-color:var(--pri)}
+.litem .fi{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.litem h4{font-size:14px} .litem p{font-size:12px;color:var(--mut)}
+.badge{display:inline-block;font-size:10px;background:var(--card2);border:1px solid var(--line);color:var(--pri2);border-radius:8px;padding:2px 8px;margin-top:4px}
+.cert-tools{display:flex;gap:10px;justify-content:center;padding:14px;flex-wrap:wrap}
+.cert-wrap{display:flex;justify-content:center;align-items:center;padding:10px;background:#e5e7eb;border-radius:12px}
+.cert-wrap img{max-width:100%;height:auto;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.cert-loading{padding:60px;text-align:center;color:var(--mut)}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ body{background:#fff}
+ body>*:not(.ovl){display:none!important}
+ .ovl{position:static;background:none;padding:0;display:block}
+ .mbox{max-width:none;max-height:none;border:none;background:none;box-shadow:none}
+ .mhead,.cert-tools{display:none!important}
+ .mbody{padding:0;overflow:visible}
+ .cert-wrap{background:#fff;padding:0}
+ .cert-wrap img{width:100%;height:100vh;object-fit:contain}
+}
+.cf{position:fixed;top:-12px;width:9px;height:14px;z-index:200;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+footer{padding:26px 16px 100px;text-align:center;color:var(--mut);font-size:12px;border-top:1px solid var(--line);margin-top:30px}
+footer b{color:var(--pri)}
+@media(min-width:960px){footer{padding-bottom:30px}}
+input[type=text]{width:100%;background:var(--card2);border:1px solid var(--pri);border-radius:12px;color:var(--txt);padding:13px;font-size:15px}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--pri);color:var(--pri);padding:12px 20px;border-radius:12px;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:fade .3s}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="lg" data-logo></span>
+    <div><h1>QR <b>RUN</b></h1><small>SCHOOL</small></div>
+  </div>
+  <div class="langsw" id="langsw">
+    <button data-lang="km">ខ្មែរ</button><button data-lang="en">EN</button><button data-lang="ru">RU</button>
+  </div>
+  <button class="iconbtn" id="installBtn" title="Install"><svg class="ic"><use href="#i-dl"/></svg></button>
+</header>
+
+<div class="shell">
+<aside id="sidenav"></aside>
+<main>
+  <section class="page on" id="pg-home">
+    <div class="hero">
+      <span class="lg" data-logo style="width:120px;height:120px"></span>
+      <div class="tag">QR RUN SCHOOL</div>
+      <h2 id="heroTitle"></h2>
+      <p class="mut sm" id="heroSub"></p>
+      <div class="stats">
+        <div class="stat ctr"><b id="hLvl">0</b><span data-i18n="stat_done"></span></div>
+        <div class="stat ctr"><b id="hXp">0</b><span>XP</span></div>
+        <div class="stat ctr"><b id="hRank">-</b><span data-i18n="stat_rank"></span></div>
+      </div>
+    </div>
+    <div class="grid g2" id="homeFeats"></div>
+  </section>
+
+  <section class="page" id="pg-learn">
+    <div class="phead"><span class="lg" data-logo></span><h2 data-i18n="learn_t"></h2><p data-i18n="learn_d"></p></div>
+    <div class="hud">
+      <div class="chip"><svg class="ic"><use href="#i-bolt"/></svg>XP <b id="gXp">0</b></div>
+      <div class="chip"><svg class="ic"><use href="#i-star"/></svg><b id="gStars">0</b></div>
+      <div class="chip"><svg class="ic"><use href="#i-trophy"/></svg><span id="gRank"></span></div>
+      <div class="xpbar"><i id="gBar" style="width:0%"></i></div>
+    </div>
+    <div id="map"></div>
+  </section>
+
+  <section class="page lt" id="pg-exam">
+    <div id="examPapers">
+      <div class="phead"><span class="lg" data-logo></span><h2 data-i18n="exam_t"></h2><p data-i18n="exam_d"></p></div>
+      <div id="paperList"></div>
+    </div>
+    <div id="examRun" class="hidden">
+      <div class="topbar2">
+        <button class="btn ghost sm" id="exitExam"><svg class="ic"><use href="#i-x"/></svg></button>
+        <b id="runTitle" style="flex:1"></b>
+        <div class="timer" id="timer"><svg class="ic"><use href="#i-clock"/></svg><span>00:00</span></div>
+        <button class="btn gold sm" id="submitExam"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="submit"></span></button>
+      </div>
+      <div class="runner">
+        <div class="rmain">
+          <div class="qcard">
+            <p class="sm mut" id="qCount"></p>
+            <h3 id="qText"></h3>
+            <div class="codebox hidden" id="qCode"></div>
+            <div class="opts" id="qOpts"></div>
+            <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
+              <button class="btn ghost sm" id="prevQ"><svg class="ic"><use href="#i-left"/></svg><span data-i18n="prev"></span></button>
+              <button class="btn ghost sm" id="markQ"><svg class="ic"><use href="#i-flag"/></svg><span data-i18n="mark"></span></button>
+              <button class="btn sm" id="nextQ"><span data-i18n="next"></span><svg class="ic"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="rside card">
+          <p class="sm mut" style="margin-bottom:8px" data-i18n="palette"></p>
+          <div class="pal" id="pal"></div>
+          <div class="legend">
+            <span><i style="background:var(--ok)"></i><span data-i18n="lg_ans"></span></span>
+            <span><i style="background:#7c3aed"></i><span data-i18n="lg_mk"></span></span>
+            <span><i style="background:var(--card2);border:1px solid var(--line)"></i><span data-i18n="lg_no"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="examRes" class="hidden">
+      <div class="card ctr" style="max-width:640px;margin:0 auto">
+        <div id="resIcon"></div>
+        <h2 id="resTitle"></h2>
+        <div class="rescore" id="resScore"></div>
+        <p class="mut" id="resMsg"></p>
+        <div id="resCert" class="hidden" style="margin:14px 0">
+          <input type="text" id="certName" data-i18n-ph="cert_ph" style="margin-bottom:10px"/>
+          <button class="btn gold" id="makeCert"><svg class="ic"><use href="#i-award"/></svg><span data-i18n="get_cert"></span></button>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+          <button class="btn ghost" id="revBtn"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="review"></span></button>
+          <button class="btn" id="backPapers"><svg class="ic"><use href="#i-left"/></svg><span data-i18n="back"></span></button>
+        </div>
+      </div>
+      <div id="revList" class="hidden" style="max-width:640px;margin:14px auto 0"></div>
+    </div>
+  </section>
+
+  <section class="page lt" id="pg-teach">
+    <div class="phead"><span class="lg" data-logo></span><h2 data-i18n="teach_t"></h2><p data-i18n="teach_d"></p></div>
+    <div class="ttabs">
+      <button data-tt="over" class="on" data-i18n="teach_over"></button>
+      <button data-tt="ch" data-i18n="teach_ch"></button>
+      <button data-tt="tips" data-i18n="teach_tips"></button>
+    </div>
+    <div id="teachBody"></div>
+  </section>
+
+  <section class="page" id="pg-yt">
+    <div class="phead"><h2 data-i18n="yt_t"></h2><p data-i18n="yt_d"></p></div>
+    <div id="ytList"></div>
+  </section>
+
+  <section class="page" id="pg-web">
+    <div class="phead"><h2 data-i18n="web_t"></h2><p data-i18n="web_d"></p></div>
+    <div id="webList"></div>
+  </section>
+
+  <section class="page" id="pg-dl">
+    <div class="phead"><span class="lg" data-logo></span><h2 data-i18n="dl_t"></h2><p data-i18n="dl_d"></p></div>
+    <div class="card install-card">
+      <span class="lg" data-logo></span>
+      <h3 style="margin:10px 0 4px">QR RUN School</h3>
+      <p class="mut sm" id="dlPlatform"></p>
+      <button class="btn green big" id="installApp" style="margin:16px 0 6px;width:100%">
+        <svg class="ic"><use href="#i-dl"/></svg><span data-i18n="dl_btn"></span>
+      </button>
+      <p class="mut sm" data-i18n="dl_icon_note"></p>
+      <div class="steps" id="dlSteps"></div>
+    </div>
+  </section>
+
+  <section class="page" id="pg-about">
+    <div class="phead"><span class="lg" data-logo></span><h2>QR RUN School</h2><p data-i18n="about_d"></p></div>
+    <div class="card" style="margin-bottom:14px"><h3 style="color:var(--pri);margin-bottom:8px" data-i18n="about_t"></h3><p class="mut" data-i18n="about_x"></p></div>
+    <div class="card"><h3 style="color:var(--pri);margin-bottom:10px" data-i18n="contact"></h3>
+      <div class="litem"><span class="fi" style="background:#0072ff"><svg class="ic"><use href="#i-globe"/></svg></span><div><h4>www.qrrun-school.com</h4></div></div>
+      <div class="litem"><span class="fi" style="background:#229ED9"><svg class="ic"><use href="#i-send"/></svg></span><div><h4>Telegram: @qrrunschool</h4></div></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<nav class="bnav" id="bnav"></nav>
+
+<footer>
+  <p><b data-i18n="f_create"></b></p>
+  <p data-i18n="f_copy"></p>
+  <p style="margin-top:6px;opacity:.5">v5.0.0 • 2026~2027</p>
+</footer>
+
+<div class="ovl hidden" id="lvlModal"><div class="mbox">
+  <div class="mhead"><h3 id="lmTitle"></h3><button class="iconbtn" data-close="lvlModal"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="mbody">
+    <div id="lmLearn">
+      <p class="mut sm" id="lmTip"></p>
+      <div class="codebox" id="lmCode"></div>
+      <button class="btn" style="width:100%" id="lmStart"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="start_quiz"></span></button>
+    </div>
+    <div id="lmQuiz" class="hidden">
+      <p class="sm" style="color:var(--pri2)" id="lmQ"></p>
+      <div class="codebox" id="lmQCode"></div>
+      <div class="opts" id="lmOpts"></div>
+      <p class="ctr" id="lmMsg" style="min-height:22px;font-weight:700"></p>
+      <button class="btn" style="width:100%" id="lmCheck" data-i18n="check"></button>
+    </div>
+    <div id="lmWin" class="hidden ctr">
+      <div id="lmStars" style="font-size:34px;letter-spacing:6px;margin:10px 0"></div>
+      <h3 style="color:var(--ok)" data-i18n="lvl_done"></h3>
+      <p class="mut sm">+10 XP</p>
+      <button class="btn" style="width:100%;margin-top:14px" id="lmNext" data-i18n="continue"></button>
+    </div>
+  </div>
+</div></div>
+
+<div class="ovl hidden" id="certModal"><div class="mbox" style="max-width:1100px">
+  <div class="mhead"><h3 data-i18n="cert_t"></h3><button class="iconbtn" data-close="certModal"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="mbody" id="certBody">
+    <div class="cert-wrap" id="certImg"></div>
+  </div>
+  <div class="cert-tools">
+    <button class="btn green" id="dlPNG"><svg class="ic"><use href="#i-img"/></svg><span data-i18n="cert_png"></span></button>
+    <button class="btn gold" id="dlPDF"><svg class="ic"><use href="#i-doc"/></svg><span data-i18n="cert_pdf"></span></button>
+    <button class="btn ghost" id="printCert"><svg class="ic"><use href="#i-print"/></svg><span data-i18n="cert_print"></span></button>
+  </div>
+</div></div>
+
+<div class="ovl hidden" id="welModal"><div class="mbox" style="max-width:440px">
+  <div class="mbody ctr">
+    <span data-logo style="width:130px;height:130px;display:inline-block"></span>
+    <h2 style="margin:8px 0">QR <span style="color:var(--pri)">RUN</span> School</h2>
+    <p class="mut sm" data-i18n="wel_d"></p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+      <button class="btn green" id="welInstall"><svg class="ic"><use href="#i-dl"/></svg><span data-i18n="dl_btn"></span></button>
+      <button class="btn" id="welStart"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="start_learn"></span></button>
+    </div>
+  </div>
+</div></div>
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="M13.5 4 10.5 20"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5"/><path d="M9 12h7M9 16h7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.5 3 14 0 18-3-4-3-14.5 0-18z"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><path d="M12 7.2v.2"/></symbol>
+<symbol id="i-teach" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v3M8 21h8"/><path d="M7 7h7M7 10h5"/><circle cx="17.5" cy="10.5" r="1.6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.1L12 17l-5.6 3 1.2-6.1L3 9.6l6.3-.8z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4"/><path d="M12 13v3M9 20h6M10 16h4v4h-4z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m9 13.5-2 7 5-2.5 5 2.5-2-7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 19 6-6 4 4 3-3 3 3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3 3 7z"/><path d="M21 3 10 13.5"/></symbol>
+</svg>
+
+<script>
+/* ============== UNIQUE LOGO SVG (gradient IDs unique per call) ============== */
+let logoCounter = 0;
+function makeLogo() {
+  const id = 'lg' + (++logoCounter);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g1_${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c6ff"/><stop offset="1" stop-color="#0057d8"/></linearGradient>
+    <linearGradient id="g2_${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0072ff"/><stop offset="1" stop-color="#00e0b8"/></linearGradient>
+  </defs>
+  <rect x="52" y="96" width="290" height="290" rx="62" fill="url(#g1_${id})"/>
+  <rect x="104" y="58" width="286" height="252" rx="26" fill="url(#g2_${id})"/>
+  <g fill="#eaffff" opacity=".9">
+    <rect x="136" y="96" width="110" height="13" rx="6"/><rect x="136" y="122" width="176" height="13" rx="6"/>
+    <rect x="158" y="148" width="140" height="13" rx="6"/><rect x="158" y="174" width="96" height="13" rx="6"/>
+    <rect x="136" y="200" width="150" height="13" rx="6"/><rect x="136" y="226" width="70" height="13" rx="6"/>
+  </g>
+  <path d="M78 402 190 288l62 62 128-140" fill="none" stroke="url(#g2_${id})" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M330 196l72-8-6 74" fill="none" stroke="url(#g2_${id})" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#0072ff" stroke-width="26" fill="none" stroke-linecap="round">
+    <path d="m318 396-40 32 40 32"/><path d="m418 396 40 32-40 32"/><path d="m382 388-26 80"/>
+  </g></svg>`;
+}
+document.querySelectorAll('[data-logo]').forEach(e => e.innerHTML = makeLogo());
+
+/* ============== I18N ============== */
+const I18N = {
+  km: {nav_home:'ទំព័រដើម',nav_learn:'រៀនកូដ',nav_exam:'ប្រឡង',nav_teach:'គ្រូបង្រៀន',nav_yt:'YouTube',nav_web:'Website',nav_dl:'ដំឡើង App',nav_about:'អំពី',
+  hero_t:'រៀនកូដ រៀនអនាគត',hero_d:'វេទិការៀន Python តាមរបៀបហ្គេម ពីកម្រិត 1 ដល់ 100',stat_done:'វគ្គជោគជ័យ',stat_rank:'កម្រិត',
+  f_learn:'រៀនតាមរបៀបហ្គេម',f_learn_d:'Level 1–100 • ដោះសោបន្តបន្ទាប់ • ប្រមូលផ្កាយ',f_exam:'ប្រឡងអនឡាញ',f_exam_d:'វិញ្ញាសា 4 • ម៉ោងរាប់ថយក្រោយ • ពិន្ទុ≥75 បានសញ្ញាបត្រ',f_teach:'តំបន់គ្រូបង្រៀន',f_teach_d:'ផែនការបង្រៀនពី Level 1 ដល់ 100',f_yt:'រៀនតាម YouTube',f_yt_d:'វីដេអូបង្រៀនជ្រើសរើស',f_web:'រៀនតាម Website',f_web_d:'គេហទំព័រកូដល្បីៗ',f_dl:'ដំឡើងកម្មវិធី',f_dl_d:'ដំឡើងពី Browser ទៅអេក្រង់ទូរសព្ទ',
+  learn_t:'ផែនទីវគ្គសិក្សា',learn_d:'រៀនពីសូន្យដល់ 100 • ដូចលេងហ្គេម',chapter:'ជំពូក',start_quiz:'ចាប់ផ្តើមសំណួរ',check:'ពិនិត្យចម្លើយ',wrong:'ខុសហើយ! សាកម្តងទៀត',lvl_done:'វគ្គជោគជ័យ!',continue:'បន្តទៅវគ្គបន្ទាប់',locked:'ត្រូវបញ្ចប់វគ្គមុនសិន',
+  exam_t:'ការប្រឡងអនឡាញ',exam_d:'ជ្រើសរើសវិញ្ញាសា • ពិន្ទុ ≥75 ទទួលសញ្ញាបត្រ',qs:'សំណួរ',min:'នាទី',best:'ពិន្ទុល្អបំផុត',start:'ចាប់ផ្តើមប្រឡង',submit:'ប្រគល់បទ',prev:'មុន',next:'បន្ទាប់',mark:'សម្គាល់',palette:'ផ្ទាំងសំណួរ',lg_ans:'បានឆ្លើយ',lg_mk:'សម្គាល់',lg_no:'មិនទាន់',
+  pass:'អបអរសាទរ! អ្នកបានជាប់',fail:'សូមព្យាយាមម្តងទៀត',review:'ពិនិត្យចម្លើយ',back:'ត្រឡប់',your_ans:'ចម្លើយអ្នក',correct_ans:'ចម្លើយត្រូវ',get_cert:'ទទួលសញ្ញាបត្រ',cert_ph:'បញ្ចូលឈ្មោះរបស់អ្នក...',
+  cert_t:'សញ្ញាបត្រ',cert_print:'បោះពុម្ព',cert_png:'ទាញយក PNG',cert_pdf:'ទាញយក PDF',
+  teach_t:'តំបន់គ្រូបង្រៀន',teach_d:'មគ្គុទ្ទេសក៍បង្រៀន Python ពី Level 1 ដល់ 100',teach_over:'ផែនការសរុប',teach_ch:'មេរៀនតាមជំពូក',teach_tips:'គន្លឹះបង្រៀន',
+  teach_obj:'គោលដៅមេរៀន',teach_steps:'ជំហានបង្រៀនក្នុងថ្នាក់',teach_demo:'ឧទាហរណ៍សាកល្បង',teach_practice:'លំហាត់សិស្ស',teach_mist:'កំហុសដែលសិស្សតែងធ្វើ',teach_hw:'ការងារផ្ទះ',teach_week:'សប្តាហ៍',teach_lv:'កម្រិត',teach_as:'ការវាយតម្លៃ',
+  dl_t:'ដំឡើងកម្មវិធី',dl_d:'ដំឡើងពី Browser របស់អ្នក — កម្មវិធីលេចនៅអេក្រង់ទូរសព្ទ ជាមួយរូប Logo QR RUN',dl_btn:'ដំឡើងកម្មវិធីឥឡូវ',dl_icon_note:'រូបតំណាងកម្មវិធី = Logo QR RUN School',dl_how:'របៀបដំឡើងដោយដៃ',dl_manual:'បើ browser មិនសួរ ដំឡើងដោយដៃ:',
+  yt_t:'រៀនតាម YouTube',yt_d:'វីដេអូបង្រៀន Python ជ្រើសរើស',web_t:'រៀនតាម Website',web_d:'គេហទំព័ររៀនកូដល្បីៗ',
+  about_d:'វេទិកាអប់រំកូដរបស់យើង',about_t:'អំពី QR RUN School',about_x:'QR RUN School គឺជាវេទិកាអប់រំដែលបង្រៀន Python តាមរបៀបហ្គេម ពីកម្រិត 1 ដល់ 100។',contact:'ទំនាក់ទំនង',
+  f_create:'បង្កើតឡើងដោយ វុត្ថា ស្ថាបនា',f_copy:'© រក្សាសិទ្ធិដោយ វុត្ថា ស្ថាបនា 2026~2027',
+  wel_d:'សូមស្វាគមន៍! ដំឡើង App ដើម្បីរៀនគ្រប់ទីកន្លែង ឬចាប់ផ្តើមរៀនឥឡូវនេះ។',start_learn:'ចាប់ផ្តើមរៀន',
+  q_out:'តើលទ្ធផលបង្ហាញអ្វី?',ranks:['អ្នកចាប់ផ្តើម','អ្នកស្គាល់កូដ','Coder','Developer','Master'],
+  cert_lead:'សញ្ញាបត្រនេះបញ្ជាក់ថា',cert_course:'បានបញ្ចប់វគ្គ Python Programming កម្រិត 1-100',cert_score:'ពិន្ទុ',cert_date:'កាលបរិច្ឆេទ',cert_serial:'លេខសម្គាល់',cert_dir:'នាយកសាលា',cert_ins:'គ្រូបង្រៀន',cert_head:'QR RUN SCHOOL OF TECHNOLOGY'},
+  en: {nav_home:'Home',nav_learn:'Learn',nav_exam:'Exam',nav_teach:'Teachers',nav_yt:'YouTube',nav_web:'Websites',nav_dl:'Install App',nav_about:'About',
+  hero_t:'Learn Code, Learn Future',hero_d:'Game-based Python learning, levels 1–100',stat_done:'Levels done',stat_rank:'Rank',
+  f_learn:'Game-based Learning',f_learn_d:'Levels 1–100 • Unlock • Stars',f_exam:'Online Exam',f_exam_d:'4 papers • Timer • Score ≥75 gets diploma',f_teach:'Teacher Zone',f_teach_d:'Lesson plans 1–100',f_yt:'YouTube',f_yt_d:'Videos',f_web:'Websites',f_web_d:'Famous coding sites',f_dl:'Install App',f_dl_d:'Install from browser',
+  learn_t:'Course Map',learn_d:'Zero to 100 • game style',chapter:'Chapter',start_quiz:'Start Quiz',check:'Check',wrong:'Wrong! Try again',lvl_done:'Level Complete!',continue:'Continue',locked:'Finish previous first',
+  exam_t:'Online Examination',exam_d:'≥75 = diploma',qs:'Questions',min:'min',best:'Best',start:'Start Exam',submit:'Submit',prev:'Prev',next:'Next',mark:'Mark',palette:'Question Palette',lg_ans:'Answered',lg_mk:'Marked',lg_no:'Empty',
+  pass:'Congratulations!',fail:'Try again',review:'Review',back:'Back',your_ans:'Your answer',correct_ans:'Correct',get_cert:'Get Diploma',cert_ph:'Your full name...',
+  cert_t:'Diploma',cert_print:'Print',cert_png:'Download PNG',cert_pdf:'Download PDF',
+  teach_t:'Teacher Zone',teach_d:'How to teach 1–100',teach_over:'Plan',teach_ch:'Chapters',teach_tips:'Tips',
+  teach_obj:'Objectives',teach_steps:'Steps',teach_demo:'Demo',teach_practice:'Practice',teach_mist:'Common mistakes',teach_hw:'Homework',teach_week:'Week',teach_lv:'Levels',teach_as:'Assessment',
+  dl_t:'Install App',dl_d:'Install from browser to home screen',dl_btn:'Install Now',dl_icon_note:'App icon = QR RUN logo',dl_how:'Manual install:',dl_manual:'If browser doesn\'t prompt:',
+  yt_t:'YouTube',yt_d:'Videos',web_t:'Websites',web_d:'Coding sites',
+  about_d:'About us',about_t:'About QR RUN School',about_x:'Game-based Python education platform.',contact:'Contact',
+  f_create:'Created by Vutha Sthapana',f_copy:'© 2026~2027 Vutha Sthapana',
+  wel_d:'Welcome! Install or start learning.',start_learn:'Start',
+  q_out:'What is the output?',ranks:['Beginner','Rookie','Coder','Developer','Master'],
+  cert_lead:'This is to certify that',cert_course:'completed Python Levels 1-100',cert_score:'Score',cert_date:'Date',cert_serial:'Serial No.',cert_dir:'Director',cert_ins:'Instructor',cert_head:'QR RUN SCHOOL OF TECHNOLOGY'},
+  ru: {nav_home:'Главная',nav_learn:'Учёба',nav_exam:'Экзамен',nav_teach:'Учителю',nav_yt:'YouTube',nav_web:'Сайты',nav_dl:'Установить',nav_about:'О нас',
+  hero_t:'Учи код — учи будущее',hero_d:'Python 1–100',stat_done:'Уровней',stat_rank:'Ранг',
+  f_learn:'Учёба как игра',f_learn_d:'Уровни 1–100',f_exam:'Экзамен',f_exam_d:'≥75 = диплом',f_teach:'Учителю',f_teach_d:'Планы 1–100',f_yt:'YouTube',f_yt_d:'Видео',f_web:'Сайты',f_web_d:'Сайты',f_dl:'Установить',f_dl_d:'Из браузера',
+  learn_t:'Карта',learn_d:'От нуля до 100',chapter:'Глава',start_quiz:'Тест',check:'Проверить',wrong:'Неверно',lvl_done:'Пройдено!',continue:'Дальше',locked:'Сначала прошлый',
+  exam_t:'Экзамен',exam_d:'≥75 = диплом',qs:'Вопросов',min:'мин',best:'Рекорд',start:'Начать',submit:'Сдать',prev:'Назад',next:'Далее',mark:'Метка',palette:'Палитра',lg_ans:'Ответ',lg_mk:'Метка',lg_no:'Пусто',
+  pass:'Сдано!',fail:'Ещё раз',review:'Разбор',back:'Назад',your_ans:'Ваш ответ',correct_ans:'Верно',get_cert:'Диплом',cert_ph:'Имя...',
+  cert_t:'Диплом',cert_print:'Печать',cert_png:'PNG',cert_pdf:'PDF',
+  teach_t:'Учителю',teach_d:'Как преподавать',teach_over:'План',teach_ch:'Главы',teach_tips:'Советы',
+  teach_obj:'Цели',teach_steps:'Шаги',teach_demo:'Демо',teach_practice:'Практика',teach_mist:'Ошибки',teach_hw:'Дом',teach_week:'Неделя',teach_lv:'Уровни',teach_as:'Контроль',
+  dl_t:'Установить',dl_d:'Из браузера',dl_btn:'Установить',dl_icon_note:'Значок = QR RUN',dl_how:'Вручную:',dl_manual:'Если браузер не спросит:',
+  yt_t:'YouTube',yt_d:'Видео',web_t:'Сайты',web_d:'Сайты',
+  about_d:'Платформа',about_t:'О школе',about_x:'Обучение Python.',contact:'Контакты',
+  f_create:'Вутха Стхапана',f_copy:'© 2026~2027',
+  wel_d:'Добро пожаловать!',start_learn:'Начать',
+  q_out:'Что выведет?',ranks:['Новичок','Знайка','Coder','Developer','Master'],
+  cert_lead:'Удостоверяется',cert_course:'прошёл Python 1-100',cert_score:'Балл',cert_date:'Дата',cert_serial:'Серия',cert_dir:'Директор',cert_ins:'Преподаватель',cert_head:'QR RUN SCHOOL'}};
+let LANG = localStorage.getItem('qr_lang') || 'km';
+const t = k => (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k;
+const LI = {km:0,en:1,ru:2};
+const L = (km,en) => [km,en];
+const pick = p => p[LI[LANG]] !== undefined ? p[LI[LANG]] : p[1];
+
+/* ============== LESSON DATA ============== */
+const CH=[['គ្រឹះដំបូង','Basic'],['អថេរ','Variables'],['ប្រតិបត្តិការ','Operators'],['ខ្សែអក្សរ','Strings'],['លក្ខខណ្ឌ','Conditions'],['រង្វិល','Loops'],['បញ្ជី','Lists'],['Dict & Tuple','Dict'],['អនុគមន៍','Functions'],['OOP','OOP']];
+const LV=[
+{t:['Hello World','Hello World'],c:'print("Hello World")',o:['Hello World','"Hello World"','Error','hello'],a:0},
+{t:['បង្ហាញ 2 បន្ទាត់','Two lines'],c:'print("A")\nprint("B")',o:['A B','A\\nB','AB','B A'],a:1},
+{t:['មតិ','Comments'],c:'# hello\nprint("Hi")',o:['Hi','# hello','Error',''],a:0},
+{t:['Syntax error','Syntax error'],c:'print("Hi)',o:['Hi','SyntaxError','Hi)','nothing'],a:1},
+{t:['ច្រើនអាគុយម៉ង់','Multiple args'],c:'print("A","B")',o:['A B','AB','A\\nB','Error'],a:0},
+{t:['បង្ហាញលេខ','Print number'],c:'print(5)',o:['5','"5"','five','Error'],a:0},
+{t:['សញ្ញាសម្រង់','Quotes'],c:"print('Hi')",o:['Hi',"'Hi'",'Error','Hi Hi'],a:0},
+{t:['លេខច្រើន','Numbers'],c:'print(1,2,3)',o:['1 2 3','123','6','Error'],a:0},
+{t:['បន្ទាត់ថ្មី','New line'],c:'print("A\\nB")',o:['A\\nB','A B','AB','AnB'],a:0},
+{t:['end parameter','end'],c:'print("A",end="")\nprint("B")',o:['AB','A B','A\\nB','Error'],a:0},
+{t:['អថេរដំបូង','First variable'],c:'x = 5\nprint(x)',o:['5','x','Error','"5"'],a:0},
+{t:['ផ្លាស់ប្តូរ','Reassign'],c:'x = 5\nx = 6\nprint(x)',o:['5','6','11','Error'],a:1},
+{t:['អថេរអក្សរ','String var'],c:'name = "QR"\nprint(name)',o:['QR','name','"name"','Error'],a:0},
+{t:['បូកអថេរ','Add vars'],c:'x = 5\ny = 2\nprint(x+y)',o:['7','52','xy','3'],a:0},
+{t:['ខ្សែអក្សរ x2','String x2'],c:'x = "5"\nprint(x*2)',o:['55','10','5','Error'],a:0},
+{t:['ប្រភេទ int','int type'],c:'print(type(5))',o:['int','str','float','bool'],a:0},
+{t:['ប្រភេទ float','float type'],c:'print(type(5.0))',o:['float','int','str','double'],a:0},
+{t:['ប្រភេទ bool','bool type'],c:'print(type(True))',o:['bool','int','str','True'],a:0},
+{t:['ផ្លាស់ប្តូរ','Swap'],c:'x=1\ny=2\nx,y=y,x\nprint(x)',o:['2','1','(1,2)','Error'],a:0},
+{t:['លុប','del'],c:'x = 5\ndel x\nprint(x)',o:['NameError','5','0','None'],a:0},
+{t:['ចែកយកគត់','Floor div'],c:'print(7//2)',o:['3','3.5','4','1'],a:0},
+{t:['សំណល់','Modulo'],c:'print(7%2)',o:['1','3','3.5','0'],a:0},
+{t:['ស្វ័យគុណ','Power'],c:'print(2**3)',o:['8','6','9','23'],a:0},
+{t:['ចែក','Division'],c:'print(10/4)',o:['2.5','2','2.0','3'],a:0},
+{t:['ប្រៀបធៀប','Compare'],c:'print(3>2)',o:['True','False','1','Error'],a:0},
+{t:['ស្មើគ្នា','Equal'],c:'print(3==3.0)',o:['True','False','Error','3'],a:0},
+{t:['not','not'],c:'print(not True)',o:['False','True','0','Error'],a:0},
+{t:['and','and'],c:'print(5>3 and 2>4)',o:['False','True','Error','0'],a:0},
+{t:['or','or'],c:'print(5>3 or 2>4)',o:['True','False','Error','1'],a:0},
+{t:['សំណល់អវិជ្ជមាន','Neg modulo'],c:'print(-5%3)',o:['1','-1','2','-2'],a:0},
+{t:['Index 0','Index 0'],c:'print("Hello"[0])',o:['H','e','Hello','Error'],a:0},
+{t:['អក្សរចុង','Last char'],c:'print("Hello"[-1])',o:['o','H','l','Error'],a:0},
+{t:['upper()','upper()'],c:'print("abc".upper())',o:['ABC','abc','Abc','ERROR'],a:0},
+{t:['len()','len()'],c:'print(len("Hello"))',o:['5','4','6','Hello'],a:0},
+{t:['បូកខ្សែ','Concat'],c:'print("a"+"b")',o:['ab','a b','ba','Error'],a:0},
+{t:['គុណខ្សែ','Repeat'],c:'print("Hi"*3)',o:['HiHiHi','Hi 3','HiHi','Error'],a:0},
+{t:['f-string','f-string'],c:'n="QR"\nprint(f"Hi {n}")',o:['Hi QR','Hi {n}','Hi n','Error'],a:0},
+{t:['slice','slice'],c:'print("Hello"[1:3])',o:['el','He','ell','lo'],a:0},
+{t:['strip()','strip()'],c:'print(" a ".strip())',o:['a',' a ','a ',' a'],a:0},
+{t:['title()','title()'],c:'print("hello".title())',o:['Hello','hello','HELLO','Hell'],a:0},
+{t:['if','if'],c:'if 5>3:\n    print("Y")\nelse:\n    print("N")',o:['Y','N','Error','Y N'],a:0},
+{t:['elif 1','elif'],c:'x=10\nif x>5:\n    print("A")\nelif x>8:\n    print("B")',o:['A','B','A B','Error'],a:0},
+{t:['elif 2','elif'],c:'x=3\nif x>5:\n    print("A")\nelif x>2:\n    print("B")\nelse:\n    print("C")',o:['B','A','C','Error'],a:0},
+{t:['else','else'],c:'x=1\nif x>5:\n    print("A")\nelse:\n    print("C")',o:['C','A','','Error'],a:0},
+{t:['Nested if','Nested'],c:'x=9\nif x>5:\n    if x<10:\n        print("IN")',o:['IN','OUT','Error',''],a:0},
+{t:['Falsy 0','Falsy'],c:'x=0\nif x:\n    print("T")\nelse:\n    print("F")',o:['F','T','0','Error'],a:0},
+{t:['in','in'],c:'if "a" in "cat":\n    print("Y")',o:['Y','N','Error','a'],a:0},
+{t:['ternary','ternary'],c:'print("Y" if 2>1 else "N")',o:['Y','N','Error','True'],a:0},
+{t:['គូ/សេ','Even/Odd'],c:'x=7\nif x%2==0:\n    print("E")\nelse:\n    print("O")',o:['O','E','7','Error'],a:0},
+{t:['and in if','and'],c:'x=15\nif x>10 and x<20:\n    print("M")',o:['M','','Error','True'],a:0},
+{t:['range(3)','range(3)'],c:'for i in range(3):\n    print(i,end=" ")',o:['0 1 2','1 2 3','0 1 2 3','3'],a:0},
+{t:['range(1,4)','range'],c:'for i in range(1,4):\n    print(i,end="")',o:['123','012','1234','4'],a:0},
+{t:['while','while'],c:'x=0\nwhile x<3:\n    x+=1\nprint(x)',o:['3','2','0','4'],a:0},
+{t:['break','break'],c:'for i in range(5):\n    if i==3: break\n    print(i,end="")',o:['012','0123','01234','3'],a:0},
+{t:['continue','continue'],c:'for i in range(4):\n    if i%2==0: continue\n    print(i,end="")',o:['13','02','0123','24'],a:0},
+{t:['ផលបូក','Sum'],c:'s=0\nfor i in range(4):\n    s+=i\nprint(s)',o:['6','10','4','3'],a:0},
+{t:['រង្វិលអក្សរ','Loop str'],c:'for c in "ab":\n    print(c,end="-")',o:['a-b-','ab','a-b','--'],a:0},
+{t:['step','step'],c:'print(*range(2,10,3))',o:['2 5 8','2 5','3 6 9','2 4 6 8'],a:0},
+{t:['Nested','Nested'],c:'for i in range(2):\n    for j in range(3):\n        pass\nprint(i*j)',o:['2','0','5','6'],a:0},
+{t:['unpack','unpack'],c:'print(*range(3))',o:['0 1 2','[0,1,2]','3','012'],a:0},
+{t:['List index','List'],c:'a=[10,20,30]\nprint(a[1])',o:['20','10','30','1'],a:0},
+{t:['List len','List'],c:'print(len([1,2,3]))',o:['3','2','4','[3]'],a:0},
+{t:['append','append'],c:'a=[1]\na.append(2)\nprint(a)',o:['[1, 2]','[2]','[1]','3'],a:0},
+{t:['List slice','List'],c:'a=[1,2,3,4]\nprint(a[1:3])',o:['[2, 3]','[1, 2]','[2, 3, 4]','[3]'],a:0},
+{t:['List add','List'],c:'print([1,2]+[3])',o:['[1, 2, 3]','[4]','[3, 1, 2]','Error'],a:0},
+{t:['sorted','sorted'],c:'print(sorted([3,1,2]))',o:['[1, 2, 3]','[3, 1, 2]','[3, 2, 1]','6'],a:0},
+{t:['max','max'],c:'print(max([1,9,3]))',o:['9','1','3','13'],a:0},
+{t:['in list','in list'],c:'print(3 in [1,2,3])',o:['True','False','3','Error'],a:0},
+{t:['Mutate','Mutate'],c:'a=[1,2]\na[0]=9\nprint(a)',o:['[9, 2]','[1, 2]','[9, 1]','Error'],a:0},
+{t:['list()','list()'],c:'print(list("ab"))',o:["['a', 'b']",'ab',"['ab']",'Error'],a:0},
+{t:['dict','dict'],c:'d={"a":1,"b":2}\nprint(d["b"])',o:['2','1','b','Error'],a:0},
+{t:['dict len','dict'],c:'d={"a":1,"b":2}\nprint(len(d))',o:['2','1','4','3'],a:0},
+{t:['dict add','dict'],c:'d={"a":1}\nd["b"]=2\nprint(len(d))',o:['2','1','3','Error'],a:0},
+{t:['tuple','tuple'],c:'t=(1,2)\nprint(t[0])',o:['1','2','(1)','Error'],a:0},
+{t:['tuple immut','tuple'],c:'t=(1,2)\nt[0]=9',o:['TypeError','(9, 2)','1','9'],a:0},
+{t:['tuple add','tuple'],c:'print((1,2)+(3,4))',o:['(1, 2, 3, 4)','(4, 6)','10','Error'],a:0},
+{t:['dict get','dict'],c:'d={"a":1}\nprint(d.get("z",0))',o:['0','None','Error','z'],a:0},
+{t:['keys()','keys()'],c:'print(list({"x":1}.keys()))',o:["['x']","['1']",'x','Error'],a:0},
+{t:['packing','packing'],c:'t = 1,2\nprint(type(t).__name__)',o:['tuple','list','int','str'],a:0},
+{t:['sum values','sum'],c:'d={"a":1,"b":2}\nprint(sum(d.values()))',o:['3','1','2','Error'],a:0},
+{t:['function','function'],c:'def f():\n    return 5\nprint(f())',o:['5','f()','None','Error'],a:0},
+{t:['Parameter','Parameter'],c:'def f(x):\n    return x*2\nprint(f(3))',o:['6','3','9','x'],a:0},
+{t:['default','default'],c:'def f(x=2):\n    return x\nprint(f())',o:['2','0','None','Error'],a:0},
+{t:['lambda','lambda'],c:'print((lambda x:x+1)(4))',o:['5','4','x+1','Error'],a:0},
+{t:['return None','return'],c:'def f():\n    print("A")\nprint(f())',o:['A\\nNone','A','None','Error'],a:0},
+{t:['*args','*args'],c:'def f(*a):\n    return len(a)\nprint(f(1,2,3))',o:['3','1','6','Error'],a:0},
+{t:['scope','scope'],c:'x=1\ndef f():\n    x=2\nf()\nprint(x)',o:['1','2','None','Error'],a:0},
+{t:['default 2','default'],c:'def f(a,b=2):\n    return a+b\nprint(f(1))',o:['3','1','2','Error'],a:0},
+{t:['Multi return','Multi'],c:'def f():\n    return 1,2\nprint(f())',o:['(1, 2)','1 2','3','Error'],a:0},
+{t:['recursion','recursion'],c:'def f(n):\n    return 1 if n==0 else n*f(n-1)\nprint(f(4))',o:['24','4','10','Error'],a:0},
+{t:['class','class'],c:'class A:\n    pass\nprint(type(A()).__name__)',o:['A','object','type','Error'],a:0},
+{t:['__init__','__init__'],c:'class P:\n    def __init__(s):\n        s.x=5\nprint(P().x)',o:['5','x','None','Error'],a:0},
+{t:['method','method'],c:'class P:\n    def hi(s):\n        return "hi"\nprint(P().hi())',o:['hi','P','None','Error'],a:0},
+{t:['inheritance','inherit'],c:'class A:\n    def m(s): return "A"\nclass B(A): pass\nprint(B().m())',o:['A','B','None','Error'],a:0},
+{t:['isinstance','isinstance'],c:'class P: pass\nprint(isinstance(P(),P))',o:['True','False','P','Error'],a:0},
+{t:['try/except','try/except'],c:'try:\n    1/0\nexcept:\n    print("E")',o:['E','1','0','Error'],a:0},
+{t:['math.floor','math'],c:'import math\nprint(math.floor(2.7))',o:['2','3','2.7','Error'],a:0},
+{t:['list comp','list comp'],c:'print([x*2 for x in range(3)])',o:['[0, 2, 4]','[1, 2, 3]','[2, 4, 6]','[0, 1, 2]'],a:0},
+{t:['dict comp','dict comp'],c:'print({i:i*2 for i in range(2)})',o:['{0: 0, 1: 2}','{0: 0, 1: 1}','{1: 2}','Error'],a:0},
+{t:['Graduate!','Graduate!'],c:'print("QR RUN")',o:['QR RUN','RUN QR','Error','qr run'],a:0}];
+
+const PAPERS=[
+{id:'QR-EX-01',lv:['មូលដ្ឋានគ្រឹះ','Fundamentals'],time:15,qs:[
+{q:['តើអ្វីជាផលបង្ហាញ?','Output?'],c:'print("Hello World")',o:['Hello World','"Hello World"','Error','hello'],a:0},
+{q:['អ្វីបង្ហាញអក្សរ?','Print function?'],o:['print()','input()','len()','int()'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print(5+3)',o:['8','53','35','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print(type(3.5))',o:['float','int','str','bool'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print("5"+"3")',o:['53','8','Error','5 3'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print(len("QR RUN"))',o:['6','7','5','8'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print(10//3)',o:['3','3.33','1','4'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print(2**4)',o:['16','8','6','24'],a:0},
+{q:['សញ្ញាមតិ?','Comment?'],o:['#','//','/*','<!--'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print(bool(0))',o:['False','True','0','Error'],a:0}]},
+{id:'QR-EX-02',lv:['លក្ខខណ្ឌ & រង្វិល','Control Flow'],time:15,qs:[
+{q:['ផលបង្ហាញ?','Output?'],c:'x=7\nif x>5:\n    print("A")\nelse:\n    print("B")',o:['A','B','A B','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'for i in range(3):\n    print(i,end=" ")',o:['0 1 2','1 2 3','0 1 2 3','3'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'x=0\nwhile x<3:\n    x+=1\nprint(x)',o:['3','2','0','4'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'for i in range(5):\n    if i==2: break\n    print(i,end="")',o:['01','012','01234','2'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'for i in range(4):\n    if i%2==0: continue\n    print(i,end="")',o:['13','02','0123','24'],a:0},
+{q:['ពិន្ទុ 75?','score=75?'],c:'s=75\nif s>=90: print("A")\nelif s>=75: print("B")\nelif s>=50: print("C")\nelse: print("F")',o:['B','A','C','F'],a:1},
+{q:['ផលបង្ហាញ?','Output?'],c:'print(5>3 and 2>4)',o:['False','True','Error','0'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print(not 0>1)',o:['True','False','0','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print("R" in "QR")',o:['True','False','R','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'for i in range(2):\n    for j in range(2):\n        print(i+j,end=" ")',o:['0 1 1 2','0 1 2 3','1 2 3 4','0 0 1 1'],a:0}]},
+{id:'QR-EX-03',lv:['រចនាសម្ព័ន្ធ','Data Structures'],time:15,qs:[
+{q:['ផលបង្ហាញ?','Output?'],c:'a=[10,20,30]\nprint(a[1])',o:['20','10','30','1'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'a=[1,2,3,4]\nprint(a[1:3])',o:['[2, 3]','[1, 2]','[2, 3, 4]','[3]'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'a=[1]\na.append(2)\nprint(len(a))',o:['2','1','3','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'d={"a":1,"b":2}\nprint(d["b"])',o:['2','1','b','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'d={"a":1}\nd["b"]=2\nprint(len(d))',o:['2','1','3','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'t=(1,2)\nt[0]=3',o:['TypeError','(3, 2)','1','3'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print("a,b".split(","))',o:["['a', 'b']","['a,b']",'a b','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print(sorted([3,1,2]))',o:['[1, 2, 3]','[3, 1, 2]','[3, 2, 1]','6'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print(list({"x":1}.keys()))',o:["['x']","['1']",'x','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print([i*i for i in range(3)])',o:['[0, 1, 4]','[0, 2, 4]','[1, 4, 9]','[0, 1, 2]'],a:0}]},
+{id:'QR-EX-04',lv:['អនុគមន៍ & OOP','Functions & OOP'],time:15,qs:[
+{q:['ផលបង្ហាញ?','Output?'],c:'def f():\n    return 7\nprint(f())',o:['7','f()','None','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'def f(a,b):\n    return a-b\nprint(f(5,2))',o:['3','7','-3','10'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'def f(x=3):\n    return x*2\nprint(f())',o:['6','3','0','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'print((lambda n:n+2)(5))',o:['7','5','n+2','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'def f():\n    print("A")\nprint(f())',o:['A\\nNone','A','None A','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'def f(*a):\n    return sum(a)\nprint(f(1,2,3))',o:['6','3','123','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'class A:\n    def __init__(s):\n        s.x=9\nprint(A().x)',o:['9','x','None','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'class A:\n    def hi(s):\n        return "hi"\nprint(A().hi())',o:['hi','A','None','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'class A:\n    def m(s): return "A"\nclass B(A): pass\nprint(B().m())',o:['A','B','None','Error'],a:0},
+{q:['ផលបង្ហាញ?','Output?'],c:'try:\n    print(1/0)\nexcept ZeroDivisionError:\n    print("E")',o:['E','0','1','Error'],a:0}]}];
+
+const TEACH=[
+{obj:L('ប្រើ print','Use print'),steps:[L('ប្រៀបធៀបជា recipe','Compare to recipe'),L('Demo','Demo'),L('វាយតាម','Type along'),L('Level 1-10','Level 1-10')],demo:'print("Hello")',prac:[L('បង្ហាញឈ្មោះ','Print name'),L('រូបរាង','Shape')],mist:[L('ភ្លេញសម្រង់','Missing quotes'),L('Print vs print','Case')],hw:L('Level 1-10','Level 1-10')},
+{obj:L('អថេរ','Variables'),steps:[L('ប្រអប់','Boxes'),L('ឧទាហរណ៍','Examples'),L('ហ្គេម','Game'),L('Level 11-20','Level 11-20')],demo:'name = "Dara"\nprint(name)',prac:[L('អថេរខ្លួន','Self vars'),L('ផ្លាស់ប្តូរ','Reassign')],mist:[L('= vs ==','= vs =='),L('ឈ្មោះមានដកឃ្លា','Spaces')],hw:L('Level 11-20','Level 11-20')},
+{obj:L('ប្រតិបត្តិការ','Operators'),steps:[L('តារាង','Table'),L('ប្រកួត','Contest'),L('/ vs //','/ vs //'),L('Level 21-30','Level 21-30')],demo:'print(7//2, 2**3)',prac:[L('អាយុជានាទី','Age in min'),L('គូ/សេ','Even/odd')],mist:[L('/ vs //','Confusion'),L('Precedence','Order')],hw:L('Level 21-30','Level 21-30')},
+{obj:L('ខ្សែអក្សរ','Strings'),steps:[L('Index','Index'),L('Slice','Slice'),L('Methods','Methods'),L('Level 31-40','Level 31-40')],demo:'w="Hello"\nprint(w[0])',prac:[L('បញ្ច្រាស','Reverse'),L('រាប់','Count')],mist:[L('Off-by-one','Index'),L('Missing +','Concat')],hw:L('Level 31-40','Level 31-40')},
+{obj:L('if/elif/else','Conditionals'),steps:[L('Fork','Fork'),L('Grade calc','Grade'),L('Indent','Indent'),L('Level 41-50','Level 41-50')],demo:'if s>=75: print("B")',prac:[L('អាយុ','Age'),L('គូ/សេ','Even/odd')],mist:[L('Missing :','Colon'),L('Indent','Indent')],hw:L('Level 41-50','Level 41-50')},
+{obj:L('Loops','Loops'),steps:[L('Act','Act'),L('range','range'),L('break','break'),L('Level 51-60','Level 51-60')],demo:'for i in range(3):\n    print(i)',prac:[L('Times 5','Times 5'),L('Countdown','Countdown')],mist:[L('Infinite','Infinite'),L('range','range')],hw:L('Level 51-60','Level 51-60')},
+{obj:L('List','List'),steps:[L('Shelf','Shelf'),L('Index','Index'),L('Loop','Loop'),L('Level 61-70','Level 61-70')],demo:'fr=["apple"]\nfr.append("kiwi")',prac:[L('Subjects','Subjects'),L('Max','Max')],mist:[L('Index vs val','Index'),L('Commas','Commas')],hw:L('Level 61-70','Level 61-70')},
+{obj:L('Dict','Dict'),steps:[L('Dict book','Dict book'),L('Profile','Profile'),L('Tuple','Tuple'),L('Level 71-80','Level 71-80')],demo:'st={"name":"Ana"}\nprint(st["name"])',prac:[L('Animal','Animal'),L('Sum','Sum')],mist:[L('Keys','Keys'),L('Mutate','Mutate')],hw:L('Level 71-80','Level 71-80')},
+{obj:L('Function','Function'),steps:[L('Machine','Machine'),L('def','def'),L('Default','Default'),L('Level 81-90','Level 81-90')],demo:'def add(a): return a+1',prac:[L('Average','Average'),L('Reverse','Reverse')],mist:[L('print vs return','print'),L('Never calling','Calling')],hw:L('Level 81-90','Level 81-90')},
+{obj:L('OOP','OOP'),steps:[L('Blueprint','Blueprint'),L('class','class'),L('inheritance','inherit'),L('Level 91-100','Level 91-100')],demo:'class St:\n    def __init__(s): s.x=1',prac:[L('Animal','Animal'),L('try','try')],mist:[L('self','self'),L('class vs obj','class')],hw:L('Level 91-100','Level 91-100')}];
+
+const TIPS=[L('Teach 20, practice 20','Teach 20, practice 20'),L('Use stars/XP','Motivate with stars'),L('Pair programming','Pair'),L('Mini showcase','Showcase'),L('≥75 standard','Standard'),L('Print plan','Print')];
+
+const YT=[['Python Full Course','freeCodeCamp','https://www.youtube.com/watch?v=rfscVS0vtbw','EN'],['Python for Beginners','Programming with Mosh','https://www.youtube.com/watch?v=_uQrJ0TkZlc','EN'],['Python ខ្មែរ','Khmer Coder','https://www.youtube.com/results?search_query=python+khmer','KM'],['Django','Traversy','https://www.youtube.com/watch?v=UmljXZIypDc','EN'],['Data Science','Keith','https://www.youtube.com/watch?v=vmEHCJofslg','EN']];
+const WEB=[['W3Schools','https://www.w3schools.com/python/','Tutorials'],['Codecademy','https://www.codecademy.com/learn/learn-python-3','Interactive'],['Real Python','https://realpython.com/','Articles'],['Python.org','https://www.python.org/','Official'],['Khan Academy','https://www.khanacademy.org/computing/computer-programming','Free'],['GeeksforGeeks','https://www.geeksforgeeks.org/python-programming-language/','Algorithms']];
+
+/* ============== STATE ============== */
+let S = JSON.parse(localStorage.getItem('qr_v2') || '{"xp":0,"stars":{},"best":{}}');
+const save = () => localStorage.setItem('qr_v2', JSON.stringify(S));
+const doneCount = () => Object.keys(S.stars).length;
+const rank = () => { const d = doneCount(); return t('ranks')[d>=80?4:d>=50?3:d>=25?2:d>=10?1:0]; };
+const curLevel = () => { for(let i=1;i<=100;i++) if(!S.stars[i]) return i; return 100; };
+
+/* ============== NAV ============== */
+const PAGES=[['home','i-home','nav_home'],['learn','i-code','nav_learn'],['exam','i-doc','nav_exam'],['teach','i-teach','nav_teach'],['yt','i-play','nav_yt'],['web','i-globe','nav_web'],['dl','i-dl','nav_dl'],['about','i-info','nav_about']];
+function buildNav(){
+  document.getElementById('bnav').innerHTML=PAGES.map(p=>`<button data-p="${p[0]}"><svg class="ic"><use href="#${p[1]}"/></svg><span data-i18n="${p[2]}"></span></button>`).join('');
+  document.getElementById('sidenav').innerHTML=`<div class="side-logo"><span class="lg">${makeLogo()}</span><div><b>QR RUN</b><span>SCHOOL</span></div></div>`+PAGES.map(p=>`<button class="nav" data-p="${p[0]}"><svg class="ic"><use href="#${p[1]}"/></svg><span data-i18n="${p[2]}"></span></button>`).join('')+`<div class="side-foot">© 2026~2027<br>Vutha Sthapana</div>`;
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
+}
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  window.scrollTo({top:0});
+  if(p==='learn') renderMap();
+  if(p==='home') renderHome();
+  if(p==='exam') showPapers();
+  if(p==='teach') renderTeach();
+  if(p==='dl') renderInstall();
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  document.querySelectorAll('#langsw button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+  buildNav();renderHome();renderMap();renderPapers();renderLists();renderTeach();renderInstall();
+  const cur=document.querySelector('.page.on').id.slice(3);
+  document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===cur));
+}
+document.getElementById('langsw').onclick=e=>{if(e.target.dataset.lang){LANG=e.target.dataset.lang;localStorage.setItem('qr_lang',LANG);applyLang();}};
+
+/* ============== TOAST ============== */
+function toast(msg, ms=3000){
+  const el=document.createElement('div');el.className='toast';el.textContent=msg;
+  document.body.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';setTimeout(()=>el.remove(),300);},ms);
+}
+
+/* ============== HOME ============== */
+function renderHome(){
+  document.getElementById('heroTitle').innerHTML=t('hero_t');
+  document.getElementById('heroSub').textContent=t('hero_d');
+  document.getElementById('hLvl').textContent=doneCount()+'/100';
+  document.getElementById('hXp').textContent=S.xp;
+  document.getElementById('hRank').textContent=rank();
+  const F=[['learn','i-code','#22c55e','f_learn','f_learn_d'],['exam','i-doc','#f59e0b','f_exam','f_exam_d'],['teach','i-teach','#7c3aed','f_teach','f_teach_d'],['yt','i-play','#ef4444','f_yt','f_yt_d'],['web','i-globe','#0072ff','f_web','f_web_d'],['dl','i-dl','#0ea5e9','f_dl','f_dl_d']];
+  document.getElementById('homeFeats').innerHTML=F.map(f=>`<div class="feat" onclick="go('${f[0]}')"><span class="fi" style="background:${f[2]}"><svg class="ic"><use href="#${f[1]}"/></svg></span><div><h4>${t(f[3])}</h4><p>${t(f[4])}</p></div></div>`).join('');
+}
+
+/* ============== MAP ============== */
+function renderMap(){
+  document.getElementById('gXp').textContent=S.xp;
+  document.getElementById('gStars').textContent=Object.values(S.stars).reduce((a,b)=>a+b,0);
+  document.getElementById('gRank').textContent=rank();
+  document.getElementById('gBar').style.width=doneCount()+'%';
+  let h='';
+  CH.forEach((ch,ci)=>{
+    const start=ci*10+1;let done=0;for(let i=start;i<start+10;i++) if(S.stars[i]) done++;
+    h+=`<div class="chapter"><h3><svg class="ic"><use href="#i-flag"/></svg>${t('chapter')} ${ci+1}: ${ch[LI[LANG]]||ch[1]}<span class="cp">${done}/10</span></h3><div class="nodes">`;
+    for(let i=start;i<start+10;i++){
+      const st=S.stars[i], cur=i===curLevel();
+      const cls=st?'done':(cur?'cur':'lock');
+      const stars=st?`<span class="st">${[1,2,3].map(x=>`<i class="${x<=st?'':'off'}"></i>`).join('')}</span>`:'';
+      const ico=st?'':(cur?'':`<svg class="ic"><use href="#i-lock"/></svg>`);
+      h+=`<button class="node ${cls}" data-lv="${i}">${st?i:ico||i}${stars}</button>`;
+    }
+    h+='</div></div>';
+  });
+  const m=document.getElementById('map');m.innerHTML=h;
+  m.querySelectorAll('.node').forEach(n=>n.onclick=()=>{
+    const id=+n.dataset.lv;
+    if(!S.stars[id] && id!==curLevel()){toast(t('locked'));return;}
+    openLevel(id);
+  });
+}
+
+/* ============== LEVEL MODAL ============== */
+let lvId=0, lvSel=null, lvTries=0;
+function openLevel(id){
+  lvId=id;lvTries=0;lvSel=null;
+  const Lv=LV[id-1];
+  document.getElementById('lmTitle').textContent='Level '+id+' • '+(Lv.t[LI[LANG]]||Lv.t[1]);
+  document.getElementById('lmTip').textContent=t('q_out');
+  document.getElementById('lmCode').textContent=Lv.c;
+  document.getElementById('lmLearn').classList.remove('hidden');
+  document.getElementById('lmQuiz').classList.add('hidden');
+  document.getElementById('lmWin').classList.add('hidden');
+  show('lvlModal');
+}
+document.getElementById('lmStart').onclick=()=>{
+  document.getElementById('lmLearn').classList.add('hidden');
+  document.getElementById('lmQuiz').classList.remove('hidden');
+  document.getElementById('lmQ').textContent=t('q_out');
+  document.getElementById('lmQCode').textContent=LV[lvId-1].c;
+  document.getElementById('lmMsg').textContent='';
+  document.getElementById('lmCheck').textContent=t('check');
+  lvSel=null;
+  document.getElementById('lmOpts').innerHTML=LV[lvId-1].o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('');
+  document.querySelectorAll('#lmOpts .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lmOpts .opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');lvSel=+b.dataset.i;});
+};
+document.getElementById('lmCheck').onclick=()=>{
+  if(lvSel===null) return;
+  const Lv=LV[lvId-1], msg=document.getElementById('lmMsg');
+  if(lvSel===Lv.a){
+    const stars=lvTries===0?3:lvTries===1?2:1;
+    S.stars[lvId]=Math.max(S.stars[lvId]||0,stars);S.xp+=10;save();
+    document.getElementById('lmQuiz').classList.add('hidden');
+    document.getElementById('lmWin').classList.remove('hidden');
+    document.getElementById('lmStars').innerHTML=[1,2,3].map(x=>`<span style="color:${x<=stars?'#f5b301':'#3a4a66'}">★</span>`).join(' ');
+    confetti();renderMap();
+  } else {
+    lvTries++;msg.style.color='var(--bad)';msg.textContent=t('wrong');
+    document.querySelectorAll('#lmOpts .opt')[lvSel].classList.add('bad');
+  }
+};
+document.getElementById('lmNext').onclick=()=>{hide('lvlModal');if(lvId<100) openLevel(lvId+1);};
+
+/* ============== EXAM ============== */
+let R=null, timerInt=null;
+function showPapers(){document.getElementById('examPapers').classList.remove('hidden');document.getElementById('examRun').classList.add('hidden');document.getElementById('examRes').classList.add('hidden');renderPapers();}
+function renderPapers(){
+  document.getElementById('paperList').innerHTML=PAPERS.map(p=>`
+  <div class="paper"><span class="pcode">${p.id}</span>
+    <div class="info"><h4>${pick(p.lv)}</h4>
+      <div class="meta"><span>${p.qs.length} ${t('qs')}</span><span>${p.time} ${t('min')}</span>${S.best[p.id]?`<span style="color:#b7791f;font-weight:700">${t('best')}: ${S.best[p.id]}</span>`:''}</div></div>
+    <button class="btn sm" data-start="${p.id}">${t('start')}</button></div>`).join('');
+  document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startPaper(b.dataset.start));
+}
+function startPaper(id){
+  const p=PAPERS.find(x=>x.id===id);
+  R={p,i:0,ans:Array(p.qs.length).fill(null),mk:Array(p.qs.length).fill(false),left:p.time*60};
+  document.getElementById('examPapers').classList.add('hidden');
+  document.getElementById('examRes').classList.add('hidden');
+  document.getElementById('examRun').classList.remove('hidden');
+  document.getElementById('runTitle').textContent=p.id+' • '+pick(p.lv);
+  clearInterval(timerInt);timerInt=setInterval(tick,1000);tick();renderQ();
+}
+function tick(){
+  R.left--;const m=String(Math.floor(R.left/60)).padStart(2,'0'),s=String(R.left%60).padStart(2,'0');
+  const el=document.getElementById('timer');el.querySelector('span').textContent=m+':'+s;
+  el.classList.toggle('low',R.left<60);
+  if(R.left<=0) finish();
+}
+function renderQ(){
+  const q=R.p.qs[R.i];
+  document.getElementById('qCount').textContent=(R.i+1)+' / '+R.p.qs.length;
+  document.getElementById('qText').textContent=pick(q.q);
+  const c=document.getElementById('qCode');
+  if(q.c){c.textContent=q.c;c.classList.remove('hidden');} else c.classList.add('hidden');
+  document.getElementById('qOpts').innerHTML=q.o.map((o,i)=>`<button class="opt ${R.ans[R.i]===i?'sel':''}" data-i="${i}">${o}</button>`).join('');
+  document.querySelectorAll('#qOpts .opt').forEach(b=>b.onclick=()=>{R.ans[R.i]=+b.dataset.i;renderQ();renderPal();});
+  renderPal();
+}
+function renderPal(){
+  const h=R.p.qs.map((_,i)=>`<button class="${R.ans[i]!==null?'ans':''} ${R.mk[i]?'mk':''} ${i===R.i?'cur':''}" data-q="${i}">${i+1}</button>`).join('');
+  document.getElementById('pal').innerHTML=h;
+  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{R.i=+b.dataset.q;renderQ();});
+}
+document.getElementById('prevQ').onclick=()=>{if(R.i>0){R.i--;renderQ();}};
+document.getElementById('nextQ').onclick=()=>{if(R.i<R.p.qs.length-1){R.i++;renderQ();}};
+document.getElementById('markQ').onclick=()=>{R.mk[R.i]=!R.mk[R.i];renderPal();};
+document.getElementById('exitExam').onclick=()=>{clearInterval(timerInt);showPapers();};
+document.getElementById('submitExam').onclick=()=>{
+  const a=R.ans.filter(x=>x!==null).length;
+  if(confirm(t('submit')+'? '+a+'/'+R.p.qs.length+' '+t('lg_ans'))) finish();
+};
+function finish(){
+  clearInterval(timerInt);
+  let ok=0;R.p.qs.forEach((q,i)=>{if(R.ans[i]===q.a) ok++;});
+  R.score=Math.round(ok/R.p.qs.length*100);
+  S.best[R.p.id]=Math.max(S.best[R.p.id]||0,R.score);save();
+  document.getElementById('examRun').classList.add('hidden');
+  document.getElementById('examRes').classList.remove('hidden');
+  const pass=R.score>=75;
+  document.getElementById('resIcon').innerHTML=`<svg class="ic" style="width:64px;height:64px;color:${pass?'#16a34a':'#dc2626'}"><use href="#${pass?'i-trophy':'i-info'}"/></svg>`;
+  document.getElementById('resTitle').textContent=pass?t('pass'):t('fail');
+  const sc=document.getElementById('resScore');
+  sc.style.borderColor=pass?'#16a34a':'#dc2626';
+  sc.style.color=pass?'#16a34a':'#dc2626';
+  sc.innerHTML=`<b>${R.score}</b><span>/100</span>`;
+  document.getElementById('resMsg').textContent=R.p.id+' • '+pick(R.p.lv);
+  document.getElementById('resCert').classList.toggle('hidden',!pass);
+  document.getElementById('revList').classList.add('hidden');
+  if(pass) confetti();
+}
+document.getElementById('backPapers').onclick=showPapers;
+document.getElementById('revBtn').onclick=()=>{
+  const el=document.getElementById('revList');el.classList.toggle('hidden');
+  el.innerHTML=R.p.qs.map((q,i)=>{
+    const ok=R.ans[i]===q.a;
+    return `<div class="rev"><b>${i+1}. ${pick(q.q)}</b>${q.c?`<div class="codebox" style="margin:6px 0">${q.c}</div>`:''}
+    <p class="${ok?'ok':'no'}">${t('your_ans')}: ${R.ans[i]===null?'—':q.o[R.ans[i]]} ${ok?'✓':''}</p>
+    ${ok?'':`<p class="ok">${t('correct_ans')}: ${q.o[q.a]}</p>`}</div>`;}).join('');
+};
+
+/* ============== TEACHER ============== */
+let tTab='over', tCh=0;
+function renderTeach(){
+  const B=document.getElementById('teachBody');
+  document.querySelectorAll('.ttabs button').forEach(b=>b.classList.toggle('on',b.dataset.tt===tTab));
+  if(tTab==='over'){
+    let rows='';for(let i=0;i<10;i++) rows+=`<tr><td>${t('teach_week')} ${i+1}</td><td>${i*10+1}–${i*10+10}</td><td>${CH[i][LI[LANG]]||CH[i][1]}</td><td>${t('teach_as')}: QR-EX-0${(i%4)+1}</td></tr>`;
+    B.innerHTML=`<div class="tblock"><h4><svg class="ic"><use href="#i-teach"/></svg>${t('teach_over')} (100 Levels)</h4>
+      <table class="plan"><tr><th>${t('teach_week')}</th><th>${t('teach_lv')}</th><th>${t('chapter')}</th><th>${t('teach_as')}</th></tr>${rows}</table></div>
+      <div class="tblock"><h4><svg class="ic"><use href="#i-info"/></svg>${t('teach_tips')}</h4><ul>${TIPS.slice(0,3).map(x=>`<li>${pick(x)}</li>`).join('')}</ul></div>`;
+  } else if(tTab==='ch'){
+    const g=TEACH[tCh];
+    B.innerHTML=`<div class="chips">${TEACH.map((_,i)=>`<button class="${i===tCh?'on':''}" data-ch="${i}">${i+1}</button>`).join('')}</div>
+    <div class="tblock"><h4><svg class="ic"><use href="#i-flag"/></svg>${t('chapter')} ${tCh+1}: ${CH[tCh][LI[LANG]]||CH[tCh][1]}</h4>
+    <p><b>${t('teach_obj')}:</b> ${pick(g.obj)}</p></div>
+    <div class="tblock"><h4><svg class="ic"><use href="#i-right"/></svg>${t('teach_steps')}</h4><ul>${g.steps.map((s,i)=>`<li>${i+1}. ${pick(s)}</li>`).join('')}</ul></div>
+    <div class="tblock"><h4><svg class="ic"><use href="#i-code"/></svg>${t('teach_demo')}</h4><div class="codebox">${g.demo}</div></div>
+    <div class="tblock"><h4><svg class="ic"><use href="#i-check"/></svg>${t('teach_practice')}</h4><ul>${g.prac.map(p=>`<li>${pick(p)}</li>`).join('')}</ul></div>
+    <div class="tblock"><h4><svg class="ic"><use href="#i-x"/></svg>${t('teach_mist')}</h4><ul>${g.mist.map(m=>`<li>${pick(m)}</li>`).join('')}</ul></div>
+    <div class="tblock"><h4><svg class="ic"><use href="#i-award"/></svg>${t('teach_hw')}</h4><p>${pick(g.hw)}</p></div>`;
+    B.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{tCh=+b.dataset.ch;renderTeach();});
+  } else {
+    B.innerHTML=`<div class="tblock"><h4><svg class="ic"><use href="#i-star"/></svg>${t('teach_tips')}</h4><ul>${TIPS.map(x=>`<li>${pick(x)}</li>`).join('')}</ul></div>`;
+  }
+}
+document.querySelectorAll('.ttabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.tt;renderTeach();});
+
+/* ============== CERTIFICATE - DRAW ON CANVAS ============== */
+let currentCertBlob = null;
+
+function drawCertificate(name, score, course, cb){
+  const W = 1684, H = 1191; // A4 landscape @ 200 DPI
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Background - cream paper
+  ctx.fillStyle = '#fdfaf1';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle pattern
+  ctx.strokeStyle = 'rgba(185, 138, 46, 0.05)';
+  ctx.lineWidth = 1;
+  for(let i=-H; i<W; i+=20){
+    ctx.beginPath();ctx.moveTo(i, 0);ctx.lineTo(i+H, H);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(i+H, 0);ctx.lineTo(i, H);ctx.stroke();
+  }
+
+  // Outer border - double gold
+  ctx.strokeStyle = '#b98a2e';
+  ctx.lineWidth = 20;
+  ctx.strokeRect(20, 20, W-40, H-40);
+  ctx.lineWidth = 4;
+  ctx.strokeRect(50, 50, W-100, H-100);
+
+  // Watermark
+  ctx.save();
+  ctx.globalAlpha = 0.06;
+  ctx.translate(W/2, H/2);
+  ctx.scale(2.5, 2.5);
+  ctx.fillStyle = '#b98a2e';
+  ctx.font = 'bold 80px Georgia';
+  ctx.textAlign = 'center';
+  ctx.fillText('QR RUN', 0, -20);
+  ctx.fillText('SCHOOL', 0, 60);
+  ctx.restore();
+
+  // Header with logo
+  const logoImg = new Image();
+  logoImg.onload = () => {
+    // Logo
+    ctx.drawImage(logoImg, 120, 120, 140, 140);
+    
+    // School name
+    ctx.fillStyle = '#0f3460';
+    ctx.font = 'bold 32px Georgia';
+    ctx.textAlign = 'left';
+    ctx.fillText('QR RUN SCHOOL OF TECHNOLOGY', 290, 170);
+    ctx.fillStyle = '#7a6420';
+    ctx.font = '18px Georgia';
+    ctx.fillText('www.qrrun-school.com', 290, 200);
+    
+    // Title
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#b98a2e';
+    ctx.font = 'bold 70px Georgia';
+    ctx.letterSpacing = '8px';
+    ctx.fillText('DIPLOMA', W/2, 380);
+    
+    ctx.fillStyle = '#5b6b7d';
+    ctx.font = 'italic 20px Georgia';
+    ctx.fillText('CERTIFICATE OF COMPLETION', W/2, 420);
+    
+    // Body
+    ctx.fillStyle = '#546274';
+    ctx.font = 'italic 22px Georgia';
+    ctx.fillText(t('cert_lead'), W/2, 510);
+    
+    // Name - cursive
+    ctx.fillStyle = '#0f3460';
+    ctx.font = 'italic bold 60px "Segoe Script", "Brush Script MT", cursive';
+    ctx.fillText(name, W/2, 600);
+    
+    // Underline name
+    const nameWidth = ctx.measureText(name).width;
+    ctx.strokeStyle = '#b98a2e';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(W/2 - nameWidth/2 - 20, 620);
+    ctx.lineTo(W/2 + nameWidth/2 + 20, 620);
+    ctx.stroke();
+    
+    // Course
+    ctx.fillStyle = '#33404f';
+    ctx.font = '22px Georgia';
+    ctx.fillText(t('cert_course'), W/2, 680);
+    ctx.font = 'bold 20px Georgia';
+    ctx.fillText(course, W/2, 720);
+    
+    // Score
+    ctx.fillStyle = '#b98a2e';
+    ctx.font = 'bold 32px Georgia';
+    ctx.fillText(t('cert_score') + ': ' + score + '/100', W/2, 790);
+    
+    // Seal
+    const sealX = W/2, sealY = 940;
+    const grd = ctx.createRadialGradient(sealX, sealY, 20, sealX, sealY, 80);
+    grd.addColorStop(0, '#f5b301');
+    grd.addColorStop(1, '#c8860a');
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    for(let i=0;i<20;i++){
+      const angle = (i/20)*Math.PI*2;
+      const r = i%2===0 ? 80 : 70;
+      const x = sealX + Math.cos(angle)*r;
+      const y = sealY + Math.sin(angle)*r;
+      if(i===0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#8a5c00';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    
+    ctx.fillStyle = '#fff8e0';
+    ctx.font = 'bold 14px Georgia';
+    ctx.fillText('QR RUN SCHOOL', sealX, sealY);
+    
+    // Signatures
+    ctx.strokeStyle = '#33404f';
+    ctx.lineWidth = 2;
+    
+    // Left sig
+    ctx.beginPath();
+    ctx.moveTo(180, 1050);
+    ctx.lineTo(420, 1050);
+    ctx.stroke();
+    ctx.fillStyle = '#0f3460';
+    ctx.font = 'italic 24px "Segoe Script", cursive';
+    ctx.textAlign = 'center';
+    ctx.fillText('Vutha Sthapana', 300, 1045);
+    ctx.fillStyle = '#546274';
+    ctx.font = '14px Georgia';
+    ctx.fillText(t('cert_dir'), 300, 1080);
+    
+    // Right sig
+    ctx.beginPath();
+    ctx.moveTo(W-420, 1050);
+    ctx.lineTo(W-180, 1050);
+    ctx.stroke();
+    ctx.fillStyle = '#0f3460';
+    ctx.font = 'italic 24px "Segoe Script", cursive';
+    ctx.fillText('QR RUN', W-300, 1045);
+    ctx.fillStyle = '#546274';
+    ctx.font = '14px Georgia';
+    ctx.fillText(t('cert_ins'), W-300, 1080);
+    
+    // Meta footer
+    const d = new Date();
+    const serial = 'QR-' + d.getFullYear() + '-' + Math.floor(100000 + Math.random()*900000);
+    const date = d.toLocaleDateString(LANG==='km'?'km-KH':LANG==='ru'?'ru-RU':'en-GB', {year:'numeric', month:'long', day:'numeric'});
+    ctx.fillStyle = '#546274';
+    ctx.font = '14px Georgia';
+    ctx.textAlign = 'left';
+    ctx.fillText(t('cert_serial') + ': ' + serial, 120, H-70);
+    ctx.textAlign = 'center';
+    ctx.fillText(t('cert_date') + ': ' + date, W/2, H-70);
+    ctx.textAlign = 'right';
+    ctx.fillText('© 2026~2027', W-120, H-70);
+    
+    // Convert to blob
+    canvas.toBlob(blob => cb(blob, canvas), 'image/png');
+  };
+  
+  // Create logo as data URL
+  const logoSvg = makeLogo();
+  const logoBlob = new Blob([logoSvg], {type: 'image/svg+xml'});
+  logoImg.src = URL.createObjectURL(logoBlob);
+}
+
+function showCertModal(blob, canvas){
+  currentCertBlob = blob;
+  const url = URL.createObjectURL(blob);
+  document.getElementById('certImg').innerHTML = `<img src="${url}" alt="Certificate"/>`;
+  show('certModal');
+}
+
+document.getElementById('makeCert').onclick=()=>{
+  const name=document.getElementById('certName').value.trim();
+  if(!name){toast(t('cert_ph'));return;}
+  drawCertificate(name, R.score, R.p.id+' • '+pick(R.p.lv), showCertModal);
+};
+
+function dl(blob, name){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
+
+document.getElementById('dlPNG').onclick=()=>{
+  if(currentCertBlob) dl(currentCertBlob, 'QR_RUN_Diploma.png');
+};
+
+document.getElementById('dlPDF').onclick=()=>{
+  if(!currentCertBlob) return;
+  // Simple: wrap the PNG in a PDF container
+  currentCertBlob.arrayBuffer().then(ab => {
+    const pngData = new Uint8Array(ab);
+    const pdf = buildPDFWithPNG(pngData, 1684, 1191);
+    dl(pdf, 'QR_RUN_Diploma.pdf');
+  });
+};
+
+/* Simple PDF builder with PNG (not JPEG) embedded */
+function buildPDFWithPNG(pngData, W, H){
+  const enc = new TextEncoder();
+  const chunks = [];
+  const offsets = [0];
+  let len = 0;
+  const push = b => { chunks.push(b); len += b.length; };
+  const obj = s => { offsets.push(len); push(enc.encode(s)); };
+  
+  push(enc.encode('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n'));
+  obj('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  obj('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  obj('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+  
+  offsets.push(len);
+  push(enc.encode('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length '+pngData.length+' >>\nstream\n'));
+  push(pngData);
+  push(enc.encode('\nendstream\nendobj\n'));
+  
+  const content = 'q 842 0 0 595 0 0 cm /Im1 Do Q';
+  obj('5 0 obj\n<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream\nendobj\n');
+  
+  const xrefPos = len;
+  let xr = 'xref\n0 6\n0000000000 65535 f \n';
+  for(let i=1; i<=5; i++) xr += String(offsets[i]).padStart(10,'0') + ' 00000 n \n';
+  xr += 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF';
+  push(enc.encode(xr));
+  
+  const out = new Uint8Array(len);
+  let o = 0;
+  for(const c of chunks){ out.set(c, o); o += c.length; }
+  return new Blob([out], {type: 'application/pdf'});
+}
+
+document.getElementById('printCert').onclick=()=>{
+  // Fallback: use browser print
+  window.print();
+};
+
+/* ============== INSTALL ============== */
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const isAndroid = /Android/.test(navigator.userAgent);
+function installSteps(){
+  if(isIOS) return [L('បើក Safari','Open in Safari'), L('Share → Add to Home Screen','Share → Add'), L('កម្មវិធីលេចនៅអេក្រង់','App appears')];
+  if(isAndroid) return [L('បើក Chrome','Open Chrome'), L('⋮ → Add to Home screen','Menu → Add'), L('កម្មវិធីលេច','App appears')];
+  return [L('បើក Chrome/Edge','Open Chrome'), L('Click install icon','Click install'), L('កម្មវិធីលេចនៅ Desktop','On Desktop')];
+}
+function renderInstall(){
+  document.getElementById('dlPlatform').textContent = (isIOS?'iOS / Safari':isAndroid?'Android / Chrome':'Desktop / Chrome·Edge');
+  document.getElementById('dlSteps').innerHTML = '<p class="sm mut" style="margin-bottom:4px">'+t('dl_how')+'</p>' + installSteps().map((s,i)=>`<div class="step"><b>${i+1}</b><span>${pick(s)}</span></div>`).join('');
+}
+
+let deferred=null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
+function install(){
+  if(deferred){
+    deferred.prompt();
+    deferred.userChoice.then(r => {
+      if(r.outcome === 'accepted') toast('✅ ' + (LANG==='km'?'បានដំឡើង!':'Installed!'));
+      deferred = null;
+    });
+  } else {
+    go('dl');
+    toast(t('dl_manual') + ' ' + (isIOS?'Safari Share → Add':'⋮ menu → Install'));
+  }
+}
+document.getElementById('installBtn').onclick=install;
+document.getElementById('installApp').onclick=install;
+document.getElementById('welInstall').onclick=()=>{hide('welModal');install();};
+document.getElementById('welStart').onclick=()=>{hide('welModal');go('learn');};
+
+/* ============== LISTS ============== */
+function renderLists(){
+  document.getElementById('ytList').innerHTML=YT.map(y=>`<a class="litem" href="${y[2]}" target="_blank" rel="noopener"><span class="fi" style="background:#c4302b"><svg class="ic"><use href="#i-play"/></svg></span><div><h4>${y[0]}</h4><p>${y[1]}</p><span class="badge">${y[3]}</span></div></a>`).join('');
+  document.getElementById('webList').innerHTML=WEB.map(w=>`<a class="litem" href="${w[1]}" target="_blank" rel="noopener"><span class="fi" style="background:#0072ff"><svg class="ic"><use href="#i-globe"/></svg></span><div><h4>${w[0]}</h4><p>${w[2]}</p></div><svg class="ic" style="color:var(--pri)"><use href="#i-right"/></svg></a>`).join('');
+}
+
+/* ============== MANIFEST & ICONS ============== */
+function svgPNG(size, cb, pad){
+  const svgStr = makeLogo();
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const x = c.getContext('2d');
+    if(pad){
+      x.fillStyle = '#0b1220';
+      x.fillRect(0, 0, size, size);
+      const m = size * 0.1;
+      x.drawImage(img, m, m, size-2*m, size-2*m);
+    } else {
+      x.drawImage(img, 0, 0, size, size);
+    }
+    c.toBlob(cb, 'image/png');
+  };
+  img.onerror = () => console.warn('Logo render failed');
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr.replace('<svg ', `<svg width="${size}" height="${size}" `));
+}
+
+function setupManifest(){
+  svgPNG(192, p192 => {
+    svgPNG(512, p512 => {
+      svgPNG(192, m192 => {
+        svgPNG(512, m512 => {
+          try {
+            const mk = (b, s, p) => ({src: URL.createObjectURL(b), sizes: s, type: 'image/png', purpose: p});
+            const man = {
+              name: 'QR RUN School',
+              short_name: 'QR RUN',
+              start_url: '.',
+              display: 'standalone',
+              background_color: '#0b1220',
+              theme_color: '#0f3460',
+              icons: [mk(p192, '192x192', 'any'), mk(p512, '512x512', 'any'), mk(m192, '192x192', 'maskable'), mk(m512, '512x512', 'maskable')]
+            };
+            document.getElementById('manifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(man)], {type: 'application/manifest+json'}));
+            document.getElementById('appleIcon').href = URL.createObjectURL(p512);
+            document.getElementById('favicon').href = URL.createObjectURL(p192);
+          } catch(e) {
+            console.warn('Manifest setup failed:', e);
+          }
+        }, true);
+      }, true);
+    }, false);
+  }, false);
+}
+
+/* ============== HELPERS ============== */
+function show(id){document.getElementById(id).classList.remove('hidden');}
+function hide(id){document.getElementById(id).classList.add('hidden');}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));
+function confetti(){
+  const C=['#00a8ff','#00e0b8','#f5b301','#ef4444','#7c3aed','#22c55e'];
+  for(let i=0;i<40;i++){
+    const d=document.createElement('div');
+    d.className='cf';
+    d.style.left=Math.random()*100+'vw';
+    d.style.background=C[i%6];
+    d.style.animationDuration=(1.6+Math.random()*1.6)+'s';
+    d.style.animationDelay=(Math.random()*.5)+'s';
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),4000);
+  }
+}
+
+/* ============== INIT ============== */
+try {
+  buildNav();
+  applyLang();
+  renderLists();
+  setupManifest();
+  go('home');
+  if(!localStorage.getItem('qr_wel')){
+    setTimeout(()=>{show('welModal');localStorage.setItem('qr_wel','1');}, 600);
+  }
+} catch(e) {
+  console.error('Init error:', e);
+  document.body.innerHTML = '<div style="padding:40px;color:#f66;text-align:center"><h2>Error</h2><pre>'+e.message+'</pre></div>';
+}
+</script>
+</body>
+</html>
